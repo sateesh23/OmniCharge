@@ -1,0 +1,443 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.lpu:recharge-service:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: io.micrometer:micrometer-tracing-bridge-brave:jar -> duplicate declaration of version (?) @ line 114, column 15
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: io.zipkin.reporter2:zipkin-reporter-brave:jar -> duplicate declaration of version (?) @ line 118, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ----------------------< com.lpu:recharge-service >----------------------
+[INFO] Building recharge-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (prepare-agent) @ recharge-service ---
+[INFO] argLine set to -javaagent:C:\\Users\\eswar\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\eswar\\Documents\\omnicharge\\recharge-service\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ recharge-service ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ recharge-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 19 source files with javac [debug parameters release 21] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/controller/RechargeController.java:[96,52] cannot find symbol
+  symbol:   class List
+  location: class com.lpu.recharge_service.controller.RechargeController
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/aspect/AuditAspect.java:[22,13] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.aspect.AuditAspect
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/aspect/AuditAspect.java:[26,13] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.aspect.AuditAspect
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/dto/RechargeDtos.java:[64,20] cannot infer type arguments for com.lpu.recharge_service.dto.RechargeDtos.ApiResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/dto/RechargeDtos.java:[68,20] cannot infer type arguments for com.lpu.recharge_service.dto.RechargeDtos.ApiResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[32,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[32,67] cannot find symbol
+  symbol:   method getMobileNumber()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[32,90] cannot find symbol
+  symbol:   method getPlanId()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[34,81] cannot find symbol
+  symbol:   method getPlanId()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[35,20] cannot find symbol
+  symbol:   method isSuccess()
+  location: variable opResp of type com.lpu.recharge_service.dto.RechargeDtos.OperatorApiResponse
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[35,42] cannot find symbol
+  symbol:   method getData()
+  location: variable opResp of type com.lpu.recharge_service.dto.RechargeDtos.OperatorApiResponse
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[36,80] cannot find symbol
+  symbol:   method getPlanId()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[39,47] cannot find symbol
+  symbol:   method getData()
+  location: variable opResp of type com.lpu.recharge_service.dto.RechargeDtos.OperatorApiResponse
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,62] cannot find symbol
+  symbol:   method getPlanName()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,82] cannot find symbol
+  symbol:   method getPrice()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,99] cannot find symbol
+  symbol:   method getValidityDays()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[43,24] cannot find symbol
+  symbol:   method getUserId()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[44,30] cannot find symbol
+  symbol:   method getMobileNumber()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[45,29] cannot find symbol
+  symbol:   method getOperatorId()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[46,31] cannot find symbol
+  symbol:   method getOperatorName()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[47,25] cannot find symbol
+  symbol:   method getId()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[48,27] cannot find symbol
+  symbol:   method getPlanName()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[49,25] cannot find symbol
+  symbol:   method getPrice()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[50,31] cannot find symbol
+  symbol:   method getValidityDays()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[51,31] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[52,10] cannot find symbol
+  symbol:   method setStatus(com.lpu.recharge_service.entity.Recharge.RechargeStatus)
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[55,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[55,100] cannot find symbol
+  symbol:   method getId()
+  location: variable saved of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[61,24] cannot find symbol
+  symbol:   method getMobileNumber()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[61,48] cannot find symbol
+  symbol:   method getPlanName()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[61,68] cannot find symbol
+  symbol:   method getPrice()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[62,25] cannot find symbol
+  symbol:   method getValidityDays()
+  location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[62,50] cannot find symbol
+  symbol:   method getId()
+  location: variable saved of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[68,63] cannot find symbol
+  symbol:   method getMobileNumber()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[68,46] cannot find symbol
+  symbol:   method getUserId()
+  location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[69,13] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[71,13] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[78,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[87,14] cannot find symbol
+  symbol:   method setStatus(com.lpu.recharge_service.entity.Recharge.RechargeStatus)
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[92,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[99,14] cannot find symbol
+  symbol:   method getStatus()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[100,103] cannot find symbol
+  symbol:   method getStatus()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[102,10] cannot find symbol
+  symbol:   method setStatus(com.lpu.recharge_service.entity.Recharge.RechargeStatus)
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[104,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[110,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[117,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[128,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[151,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[162,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[178,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[186,9] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[200,16] constructor RevenueResponse in class com.lpu.recharge_service.dto.RechargeDtos.RevenueResponse cannot be applied to given types;
+  required: no arguments
+  found:    long,double,long,long,long
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[208,18] cannot find symbol
+  symbol:   method getRechargeDate()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[208,48] cannot find symbol
+  symbol:   method getRechargeDate()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[207,18] cannot find symbol
+  symbol:   method getStatus()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,71] cannot find symbol
+  symbol:   method getPaymentMethod()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,50] cannot find symbol
+  symbol:   method getValidityDays()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,35] cannot find symbol
+  symbol:   method getAmount()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,18] cannot find symbol
+  symbol:   method getPlanName()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,65] cannot find symbol
+  symbol:   method getOperatorName()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,44] cannot find symbol
+  symbol:   method getMobileNumber()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,29] cannot find symbol
+  symbol:   method getUserId()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,18] cannot find symbol
+  symbol:   method getId()
+  location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/exception/GlobalExceptionHandler.java:[25,23] cannot infer type arguments for com.lpu.recharge_service.dto.RechargeDtos.ApiResponse<>
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/security/JwtAuthFilter.java:[41,25] cannot find symbol
+  symbol:   variable log
+  location: class com.lpu.recharge_service.security.JwtAuthFilter
+[INFO] 66 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.671 s
+[INFO] Finished at: 2026-03-29T16:29:14+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project recharge-service: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/controller/RechargeController.java:[96,52] cannot find symbol
+[ERROR]   symbol:   class List
+[ERROR]   location: class com.lpu.recharge_service.controller.RechargeController
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/aspect/AuditAspect.java:[22,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.aspect.AuditAspect
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/aspect/AuditAspect.java:[26,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.aspect.AuditAspect
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/dto/RechargeDtos.java:[64,20] cannot infer type arguments for com.lpu.recharge_service.dto.RechargeDtos.ApiResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/dto/RechargeDtos.java:[68,20] cannot infer type arguments for com.lpu.recharge_service.dto.RechargeDtos.ApiResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[32,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[32,67] cannot find symbol
+[ERROR]   symbol:   method getMobileNumber()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[32,90] cannot find symbol
+[ERROR]   symbol:   method getPlanId()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[34,81] cannot find symbol
+[ERROR]   symbol:   method getPlanId()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[35,20] cannot find symbol
+[ERROR]   symbol:   method isSuccess()
+[ERROR]   location: variable opResp of type com.lpu.recharge_service.dto.RechargeDtos.OperatorApiResponse
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[35,42] cannot find symbol
+[ERROR]   symbol:   method getData()
+[ERROR]   location: variable opResp of type com.lpu.recharge_service.dto.RechargeDtos.OperatorApiResponse
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[36,80] cannot find symbol
+[ERROR]   symbol:   method getPlanId()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[39,47] cannot find symbol
+[ERROR]   symbol:   method getData()
+[ERROR]   location: variable opResp of type com.lpu.recharge_service.dto.RechargeDtos.OperatorApiResponse
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,62] cannot find symbol
+[ERROR]   symbol:   method getPlanName()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,82] cannot find symbol
+[ERROR]   symbol:   method getPrice()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[40,99] cannot find symbol
+[ERROR]   symbol:   method getValidityDays()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[43,24] cannot find symbol
+[ERROR]   symbol:   method getUserId()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[44,30] cannot find symbol
+[ERROR]   symbol:   method getMobileNumber()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[45,29] cannot find symbol
+[ERROR]   symbol:   method getOperatorId()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[46,31] cannot find symbol
+[ERROR]   symbol:   method getOperatorName()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[47,25] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[48,27] cannot find symbol
+[ERROR]   symbol:   method getPlanName()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[49,25] cannot find symbol
+[ERROR]   symbol:   method getPrice()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[50,31] cannot find symbol
+[ERROR]   symbol:   method getValidityDays()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[51,31] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[52,10] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.lpu.recharge_service.entity.Recharge.RechargeStatus)
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[55,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[55,100] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable saved of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[61,24] cannot find symbol
+[ERROR]   symbol:   method getMobileNumber()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[61,48] cannot find symbol
+[ERROR]   symbol:   method getPlanName()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[61,68] cannot find symbol
+[ERROR]   symbol:   method getPrice()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[62,25] cannot find symbol
+[ERROR]   symbol:   method getValidityDays()
+[ERROR]   location: variable plan of type com.lpu.recharge_service.dto.RechargeDtos.PlanDetails
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[62,50] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable saved of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[68,63] cannot find symbol
+[ERROR]   symbol:   method getMobileNumber()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[68,46] cannot find symbol
+[ERROR]   symbol:   method getUserId()
+[ERROR]   location: variable req of type com.lpu.recharge_service.dto.RechargeDtos.RechargeRequest
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[69,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[71,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[78,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[87,14] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.lpu.recharge_service.entity.Recharge.RechargeStatus)
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[92,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[99,14] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[100,103] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[102,10] cannot find symbol
+[ERROR]   symbol:   method setStatus(com.lpu.recharge_service.entity.Recharge.RechargeStatus)
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[104,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[110,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[117,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[128,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[151,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[162,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[178,16] cannot infer type arguments for com.lpu.recharge_service.dto.PaginatedResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[186,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.service.RechargeService
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[200,16] constructor RevenueResponse in class com.lpu.recharge_service.dto.RechargeDtos.RevenueResponse cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    long,double,long,long,long
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[208,18] cannot find symbol
+[ERROR]   symbol:   method getRechargeDate()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[208,48] cannot find symbol
+[ERROR]   symbol:   method getRechargeDate()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[207,18] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,71] cannot find symbol
+[ERROR]   symbol:   method getPaymentMethod()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,50] cannot find symbol
+[ERROR]   symbol:   method getValidityDays()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,35] cannot find symbol
+[ERROR]   symbol:   method getAmount()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[206,18] cannot find symbol
+[ERROR]   symbol:   method getPlanName()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,65] cannot find symbol
+[ERROR]   symbol:   method getOperatorName()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,44] cannot find symbol
+[ERROR]   symbol:   method getMobileNumber()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,29] cannot find symbol
+[ERROR]   symbol:   method getUserId()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java:[205,18] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable r of type com.lpu.recharge_service.entity.Recharge
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/exception/GlobalExceptionHandler.java:[25,23] cannot infer type arguments for com.lpu.recharge_service.dto.RechargeDtos.ApiResponse<>
+[ERROR]   reason: cannot infer type-variable(s) T
+[ERROR]     (actual and formal argument lists differ in length)
+[ERROR] /C:/Users/eswar/Documents/omnicharge/recharge-service/src/main/java/com/lpu/recharge_service/security/JwtAuthFilter.java:[41,25] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.lpu.recharge_service.security.JwtAuthFilter
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

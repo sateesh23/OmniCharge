@@ -1,0 +1,365 @@
+================================================================================
+OmniCharge Platform: Complete Architecture & Codebase Guide
+================================================================================
+
+1. WHAT IS OMNICHARGE?
+--------------------------------------------------------------------------------
+OmniCharge is a modern, distributed "Fintech" application designed to handle mobile recharges. It is built using a "Microservices Architecture". 
+
+Instead of putting all the code into one giant application (a Monolith), OmniCharge is split into 8 small, independent backend applications (Microservices) and 1 Frontend application. 
+
+Why build it this way?
+- Scalability: If the payment system gets heavy traffic, you can run 5 copies of the payment-service without duplicating the user-service.
+- Resilience: If the notification-service crashes, users can still log in and do recharges (they just won't get the email immediately).
+- Maintainability: Smaller codebases are easier to understand and test.
+
+================================================================================
+2. THE FRONTEND: USER FLOW & TECHNOLOGIES
+--------------------------------------------------------------------------------
+The frontend is built using React.js.
+
+Key Technologies Imported & Why:
+- React & Vite: React is the UI library used to build the components. Vite is the build tool that compiles the code incredibly fast.
+- React Router DOM: Used for navigation (moving from /login to /dashboard without reloading the browser page).
+- Redux Toolkit (@reduxjs/toolkit): Used for "Global State Management". When a user logs in, their data (Name, Token) needs to be accessed by the Navbar, the Profile page, and the Dashboard. Redux stores this data globally.
+- Axios: Used to make HTTP requests (GET, POST, PUT) from the React app to the Backend API Gateway.
+
+The User Flow (Frontend to Backend):
+1. Registration: User enters details -> Frontend sends POST to Backend -> User is saved in the DB as "unverified" -> Backend sends an OTP to their email.
+2. Verification: User enters OTP -> Frontend sends to Backend -> Backend marks user as verified.
+3. Login: User logs in -> Backend generates a "JWT Token" -> Frontend saves this token in `localStorage` and Redux.
+4. Dashboard: The frontend attaches the JWT Token to the headers of every Axios request to prove the user is authenticated.
+5. Recharge: User selects a plan -> Hits "Pay" -> Flow moves to the recharge and payment services.
+
+================================================================================
+3. THE BACKEND: THE 8 MICROSERVICES EXPLAINED
+--------------------------------------------------------------------------------
+Every microservice is a standalone Spring Boot Java application.
+
+A. INFRASTRUCTURE SERVICES (The Backbone)
+1. config-server (Spring Cloud Config)
+   - What it does: Centralizes configuration. Instead of hardcoding database passwords in every service, they all fetch their settings from here.
+2. discovery-server (Netflix Eureka)
+   - What it does: The "Phonebook" of the network. Every service (user, payment, etc.) tells Eureka, "Hi, I am running on port 8081". 
+   - Why: When the API Gateway wants to talk to the user-service, it doesn't need to know the exact IP address. It asks Eureka for the address of "USER-SERVICE".
+3. api-gateway (Spring Cloud Gateway)
+   - What it does: The "Front Door". The React frontend ONLY talks to the API Gateway (port 8080). 
+   - How it connects: If React sends a request to `http://localhost:8080/api/auth/login`, the Gateway looks at the URL path (`/api/auth`), asks Eureka where the `user-service` is, and forwards the request there.
+
+B. BUSINESS SERVICES (The Core Logic)
+4. user-service
+   - What it does: Handles Registration, Login, Profile updates, and generates JWT Tokens.
+   - Connected to: PostgreSQL database (to store users).
+5. operator-service
+   - What it does: Manages telecom operators (Jio, Airtel) and their recharge plans.
+   - Connected to: PostgreSQL (stores plans) AND Redis (used for caching. Because plans rarely change, they are stored in Redis RAM so the API returns them instantly without hitting the DB).
+6. recharge-service
+   - What it does: The orchestrator. When a user clicks "Recharge", this service creates a "PENDING" transaction in its database.
+   - Connections: Uses `OpenFeign` to synchronously ask the `operator-service` if the requested plan is valid. Then, it drops a message into RabbitMQ to start the payment process.
+7. payment-service
+   - What it does: Listens to RabbitMQ. When it sees a pending recharge, it processes the fake payment. If successful, it updates its own DB, and drops another message in RabbitMQ saying "Payment Successful".
+8. notification-service
+   - What it does: Listens to RabbitMQ. Sends Emails (OTP during signup, or Success receipts after payment) using Spring Boot Mail and an SMTP server (like Gmail).
+
+================================================================================
+4. HOW SERVICES COMMUNICATE (Connections)
+--------------------------------------------------------------------------------
+There are two ways microservices talk to each other in this project:
+
+1. Synchronous (Wait for answer) - OpenFeign:
+   - Example: The `recharge-service` needs to know if Plan #50 exists before it takes money. It uses an `OperatorClient` (Feign Client) to make an instant HTTP REST call to the `operator-service`. It waits for the answer.
+
+2. Asynchronous (Fire and Forget) - RabbitMQ:
+   - Example: After payment succeeds, we need to send an email. We DO NOT use Feign for this. If the email server is slow, the user would be stuck on a loading screen. 
+   - Instead, `payment-service` throws a message into a RabbitMQ Queue. The `notification-service` picks it up whenever it is ready and sends the email in the background. The user gets their success screen instantly.
+
+================================================================================
+5. EXPLANATION OF CRITICAL CODE CONCEPTS
+--------------------------------------------------------------------------------
+
+A. Global Exception Handling (@RestControllerAdvice)
+- Where: Found in files like `GlobalExceptionHandler.java`.
+- What it is: Instead of writing `try/catch` blocks in every single controller method, we use `@RestControllerAdvice`.
+- Why we use it: If a user asks for a plan that doesn't exist, the code throws a `ResourceNotFoundException`. The Global Handler catches this globally, formats it into a neat JSON object (e.g., `{ "error": "Plan not found", "status": 404 }`), and sends it to the frontend. This prevents ugly Java stack traces from leaking to the browser.
+
+B. JWT Security (JwtUtil.java & JwtAuthFilter.java)
+- Why we use it: HTTP is stateless; it forgets you as soon as a request finishes.
+- How it works: 
+  1. User logs in. `user-service` uses `jjwt` library to create a cryptographic string (Token) containing the User's ID and Role.
+  2. The React frontend stores this and sends it back in the `Authorization: Bearer <token>` header for future requests.
+  3. `JwtAuthFilter` intercepts incoming requests, reads the token, uses `JwtUtil` to verify the cryptographic signature, and if valid, lets the request pass.
+
+C. Distributed Tracing (Zipkin & Micrometer)
+- Why we imported them: In a monolith, if an error happens, you look at one log file. In OmniCharge, a request goes through Gateway -> Recharge -> Payment -> Notification. 
+- How it works: Micrometer attaches a unique "Trace ID" (e.g., `abc-123`) to the headers of the request. This ID is passed to every service via Feign and RabbitMQ. If an error occurs, you search Zipkin for `abc-123`, and you can see exactly which microservice failed and how long each step took.
+
+D. SonarQube & JaCoCo (Quality & Coverage)
+- Why we imported them: To ensure code quality. JaCoCo runs during `mvn test` and tracks which lines of code were actually executed by your tests. SonarQube reads that data to give you a dashboard showing your "Coverage %" and checking for security vulnerabilities or "Code Smells" (messy code).
+
+================================================================================
+SUMMARY OF THE FULL FLOW (The "Crystal Clear" Picture)
+================================================================================
+1. User opens React App (Browser).
+2. Fills Recharge Form -> Hits Submit.
+3. React makes an Axios POST request to `http://localhost:8080/api/recharge/initiate`.
+4. API Gateway receives it, checks Eureka, and routes it to `recharge-service`.
+5. `recharge-service` checks the JWT Token via `JwtAuthFilter`.
+6. `recharge-service` uses `FeignClient` to ask `operator-service`: "Is this a real plan?"
+7. `operator-service` checks Redis (Cache Hit!), replies "Yes".
+8. `recharge-service` saves a PENDING transaction in Postgres.
+9. `recharge-service` sends a message to RabbitMQ: "Process Payment for ID 1".
+10. `payment-service` picks up the message, processes it, saves SUCCESS in its DB.
+11. `payment-service` tells `recharge-service` to update its status to SUCCESS.
+12. `payment-service` sends a message to RabbitMQ: "Send Receipt Email".
+13. `notification-service` picks up the message and emails the user.
+14. React app receives the "Success" response and updates the Redux State, showing the green tick UI.
+
+This architecture ensures OmniCharge is highly scalable, incredibly resilient, and ready for enterprise-level traffic!
+================================================================================
+DEEP DIVE: FEATURE-BY-FEATURE INTERVIEW GUIDE
+================================================================================
+How to answer "Explain feature X, how does it work under the hood?"
+
+--------------------------------------------------------------------------------
+1. USER REGISTRATION & JWT AUTHENTICATION
+--------------------------------------------------------------------------------
+What is it? 
+Allows users to sign up, receive an OTP, verify their email, and log in to receive a secure token.
+
+Where is the Code?
+- user-service/src/main/java/com/lpu/user_service/controller/AuthController.java (Endpoints)
+- user-service/src/main/java/com/lpu/user_service/service/UserService.java (Business Logic)
+- user-service/src/main/java/com/lpu/user_service/security/JwtUtil.java (Token Generation)
+
+How does the code work?
+- Registration: When the user submits the form, AuthController.registerUser() is called. It uses UserService.register() which saves a User entity to the Postgres Database with status = UNVERIFIED. It then generates a random 6-digit OTP and sends an event NotificationEvent(email, otp) to RabbitMQ.
+- OTP Verification: User enters OTP. AuthController.verifyOtp() checks if the OTP matches the one stored in DB. If it matches, the status changes to VERIFIED.
+- Login: AuthController.login() uses Spring Security's AuthenticationManager to verify the email/password against the DB. If correct, it calls JwtUtil.generateToken().
+- JWT Generation (JwtUtil.java): The code uses the io.jsonwebtoken library. It calls Jwts.builder().setSubject(email).setIssuedAt(now).setExpiration(1_day_later).signWith(SECRET_KEY).compact(). This creates a mathematically signed string that cannot be faked.
+- Security Filter (JwtAuthFilter.java): On every subsequent request, this filter runs. It reads the Authorization: Bearer <token> header, checks if the signature is valid using JwtUtil.validateToken(), and extracts the email. It then sets the user as "authenticated" in the SecurityContextHolder.
+
+--------------------------------------------------------------------------------
+2. OPERATOR & RECHARGE PLAN MANAGEMENT (WITH REDIS CACHE)
+--------------------------------------------------------------------------------
+What is it?
+Fetches telecom operators (Jio, Airtel) and their available plans. Uses Redis to make it 100x faster.
+
+Where is the Code?
+- operator-service/src/main/java/com/lpu/operator_service/controller/OperatorController.java
+- operator-service/src/main/java/com/lpu/operator_service/service/PlanService.java
+- operator-service/src/main/java/com/lpu/operator_service/config/RedisConfig.java
+
+How does the code work?
+- When the frontend asks for plans, it hits OperatorController.getPlans(). 
+- This calls PlanService.getPlansByOperatorId(). 
+- The Magic of Caching: This method is annotated with @Cacheable(value = "plans", key = "#operatorId"). Spring Cache automatically intercepts this method call. 
+- It looks in the Redis RAM database. If the data is there (Cache Hit), it returns it instantly without running the DB query. If it's not there (Cache Miss), it runs the PlanRepository.findByOperatorId(), saves the result in Redis, and returns it.
+
+--------------------------------------------------------------------------------
+3. THE RECHARGE INITIATION (SYNCHRONOUS FEIGN CLIENT)
+--------------------------------------------------------------------------------
+What is it?
+The recharge service needs to verify the plan exists before creating a transaction.
+
+Where is the Code?
+- recharge-service/src/main/java/com/lpu/recharge_service/client/OperatorClient.java
+- recharge-service/src/main/java/com/lpu/recharge_service/service/RechargeService.java
+
+How does the code work?
+- In RechargeService.initiateRecharge(), the code needs to know if "Plan 50" exists. 
+- It uses operatorClient.getPlanDetails(planId). 
+- OperatorClient is just an interface annotated with @FeignClient(name = "OPERATOR-SERVICE"). 
+- How it connects: You don't write the HTTP request code! Spring Cloud creates a proxy that looks up "OPERATOR-SERVICE" in Eureka, gets the IP, makes an HTTP GET request to /api/operators/plans/{planId}, parses the JSON response, and gives it back to your Java code as an Object. If the plan doesn't exist, it throws an exception.
+
+--------------------------------------------------------------------------------
+4. PAYMENT PROCESSING & EVENT-DRIVEN ARCHITECTURE (RABBITMQ)
+--------------------------------------------------------------------------------
+What is it?
+Handling payments without blocking the main recharge thread.
+
+Where is the Code?
+- recharge-service/src/main/java/com/lpu/recharge_service/config/RabbitMQConfig.java
+- payment-service/src/main/java/com/lpu/payment_service/messaging/PaymentRabbitMQListener.java
+
+How does the code work?
+- After echarge-service validates the plan, it saves a Recharge entity with status PENDING.
+- It uses RabbitTemplate.convertAndSend(exchange, routingKey, rechargeEvent). This turns the Java object into a JSON string and puts it into a queue in the RabbitMQ server.
+- The echarge-service is now DONE. It returns a "Pending" response to the user immediately. It does NOT wait for the bank.
+- Meanwhile, in payment-service, the PaymentRabbitMQListener class has a method annotated with @RabbitListener(queues = "recharge.initiate.queue"). 
+- RabbitMQ pushes the message to this method. The method runs Thread.sleep() to simulate a slow bank transaction. It saves a Payment entity with SUCCESS.
+- Then, payment-service uses its own RabbitTemplate to send a PaymentSuccessEvent to another queue.
+- echarge-service listens to that success queue and updates its DB from PENDING to SUCCESS.
+
+--------------------------------------------------------------------------------
+5. GLOBAL EXCEPTION HANDLING
+--------------------------------------------------------------------------------
+What is it?
+Catching all errors in one place so the frontend always gets a predictable JSON response instead of a Tomcat HTML error page.
+
+Where is the Code?
+- recharge-service/src/main/java/com/lpu/recharge_service/exception/GlobalExceptionHandler.java
+
+How does the code work?
+- It is annotated with @RestControllerAdvice. This tells Spring: "If ANY controller in this microservice throws an error, catch it here."
+- Inside, you write methods like handleResourceNotFound(ResourceNotFoundException ex).
+- It is annotated with @ExceptionHandler(ResourceNotFoundException.class).
+- The method returns a ResponseEntity<ApiResponse> with HttpStatus.NOT_FOUND (404) and a custom message like "User ID 5 not found". 
+
+--------------------------------------------------------------------------------
+6. API GATEWAY ROUTING & EUREKA DISCOVERY
+--------------------------------------------------------------------------------
+What is it?
+The only port the frontend knows about (8080) and how it finds the other microservices.
+
+Where is the Code?
+- api-gateway/src/main/resources/application.yml
+
+How does the code work?
+- It uses spring.cloud.gateway.routes.
+- Example config: 
+  id: user-service-route
+  uri: lb://USER-SERVICE
+  predicates: Path=/api/auth/**
+- How it connects: When React sends /api/auth/login to localhost:8080, the Gateway looks at the predicates. It matches /api/auth/**. It sees the URI is lb://USER-SERVICE. It asks Eureka for the IP of USER-SERVICE, then transparently forwards the request there. lb:// stands for Load Balancer.
+
+--------------------------------------------------------------------------------
+7. AUDIT LOGGING (AOP - Aspect Oriented Programming)
+--------------------------------------------------------------------------------
+What is it?
+Logging the time taken for every API request automatically.
+
+Where is the Code?
+- recharge-service/src/main/java/com/lpu/recharge_service/aspect/AuditAspect.java
+
+How does the code work?
+- Instead of adding System.currentTimeMillis() to every single method, we use AOP.
+- Annotated with @Aspect and @Component.
+- The method has @Around("execution(* com.lpu.recharge_service.controller.*.*(..))"). This is a "Pointcut Expression". It means: "Intercept any method running inside any class in the controller package."
+- Inside the aspect, it records the start time, runs joinPoint.proceed() (which actually runs the real controller method), records the end time, and prints: Method getRecharge executed in 45ms.
+
+================================================================================
+PART 3: FILE-BY-FILE CODE EXPLANATION (BLOCK-WISE)
+================================================================================
+To answer any interview question about "What does this file do?", "What code is inside it?", or "What is it connected to?", use this master blueprint.
+
+Since all Spring Boot microservices follow the EXACT same folder structure, here is the universal pattern. Once you understand this pattern, you understand all 8 microservices.
+
+[THE MASTER FOLDER BLUEPRINT]
+1. controller folder: The Entry Points. Contains @RestController classes. Their only job is to receive HTTP requests (GET/POST) from the frontend, pass data to the Service, and return a JSON response.
+2. service folder: The Brain. Contains @Service classes. This is where all business logic lives (math, validation, checking if a user exists).
+3. epository folder: The Database Link. Contains @Repository interfaces. These connect directly to PostgreSQL.
+4. entity folder: The Database Tables mapped to Java classes. Contains @Entity.
+5. dto (Data Transfer Object): Simple Java classes used to define the JSON structure sent to/from the frontend (like LoginRequest, UserResponse).
+6. config folder: Configuration files (Security, RabbitMQ, Swagger). Contains @Configuration.
+7. security folder: JWT Filters and Utilities.
+8. client folder: OpenFeign clients used to talk to OTHER microservices.
+
+Let's break down the EXACT files in your main services, block-by-block.
+
+--------------------------------------------------------------------------------
+1. USER-SERVICE FILES (Authentication & Profiles)
+--------------------------------------------------------------------------------
+File: controller/AuthController.java
+- What it is: The API endpoints for guests (login, register, verify OTP).
+- Block-wise Code: 
+  - @PostMapping("/register"): Takes a UserDTO from the frontend. It calls userService.register(). It does NOT touch the database itself.
+  - @PostMapping("/login"): Uses Spring's AuthenticationManager.authenticate(). If the email/password match, it calls jwtUtil.generateToken() and returns a JSON response containing the token.
+- Connected to: React Frontend (receives requests) -> UserService (sends data) -> JwtUtil (gets token).
+
+File: service/UserService.java
+- What it is: The core business logic for users.
+- Block-wise Code:
+  - egister() block: Checks if the email already exists using userRepository.existsByEmail(). If no, it creates a User object, sets status to UNVERIFIED, and saves to DB using userRepository.save(). 
+  - RabbitTemplate block: After saving the user, it creates a NotificationEvent (containing the email and a random 6-digit OTP) and pushes it to RabbitMQ so the user gets an email.
+- Connected to: UserRepository (Postgres DB), RabbitMQ (Message Broker).
+
+File: security/JwtAuthFilter.java
+- What it is: A security gatekeeper that runs on EVERY single HTTP request before it reaches the controller.
+- Block-wise Code:
+  - doFilterInternal() block: It looks at the HTTP headers for Authorization. If it finds a token, it removes the "Bearer " prefix. 
+  - It then calls jwtUtil.validateToken(). If the token is mathematically valid, it extracts the user's email and saves their identity in the SecurityContextHolder. This tells Spring "This user is logged in".
+- Connected to: Spring Security filter chain.
+
+File: entity/User.java
+- What it is: The Java representation of the PostgreSQL users table.
+- Block-wise Code:
+  - @Entity and @Table(name = "users") annotations.
+  - Variable blocks: id, email, password, ole.
+- Connected to: PostgreSQL database.
+
+--------------------------------------------------------------------------------
+2. RECHARGE-SERVICE FILES (The Core Engine)
+--------------------------------------------------------------------------------
+File: controller/RechargeController.java
+- What it is: API endpoints for making recharges.
+- Block-wise Code:
+  - @PostMapping("/initiate"): Takes RechargeRequest (mobile number, planId) from the frontend. It immediately passes it to echargeService.initiateRecharge().
+
+File: service/RechargeService.java
+- What it is: The most complex logic in the app. It connects synchronous checks with asynchronous events.
+- Block-wise Code:
+  - The Feign block: operatorClient.getPlanDetails(planId). This is a SYNCHRONOUS call. It halts the code, reaches out over the network to the operator-service, and waits. If the plan doesn't exist, it throws a ResourceNotFoundException.
+  - The DB block: echargeRepository.save(). Saves the recharge in the database with a PENDING status.
+  - The RabbitMQ block: abbitTemplate.convertAndSend(). Pushes a PaymentRequestEvent to the echarge.initiate.queue. It does not wait for a response.
+- Connected to: Operator-Service (via Feign), Payment-Service (via RabbitMQ), PostgreSQL.
+
+File: client/OperatorClient.java
+- What it is: The OpenFeign Client. It writes HTTP request code for you automatically.
+- Block-wise Code:
+  - @FeignClient(name = "OPERATOR-SERVICE"). This tells Spring "Look up OPERATOR-SERVICE in Eureka to get its IP address".
+  - @GetMapping("/api/operators/plans/{id}"). This tells Spring what endpoint to hit.
+- Connected to: Eureka (for service discovery), Operator-Service (target).
+
+File: config/RabbitMQConfig.java
+- What it is: Creates the messaging queues on startup.
+- Block-wise Code:
+  - @Bean Queue() methods, @Bean TopicExchange() methods, @Bean Binding() methods. This code executes when the server starts and tells the RabbitMQ server: "Create a queue named X and link it to exchange Y using routing key Z".
+
+--------------------------------------------------------------------------------
+3. OPERATOR-SERVICE FILES (Telecom Plans & Redis)
+--------------------------------------------------------------------------------
+File: service/PlanService.java
+- What it is: Fetches mobile plans (like Jio's 299 plan).
+- Block-wise Code:
+  - The @Cacheable block: Annotated with @Cacheable(value = "plans", key = "#operatorId"). This is incredibly important. It tells Spring: "Before running the DB query block inside this method, check Redis RAM for the key 'plans::1'. If it's there, return the data immediately (sub-millisecond). If not, run the PostgreSQL query, save the result to Redis, and then return it."
+- Connected to: Redis (for caching), PostgreSQL (for permanent storage).
+
+--------------------------------------------------------------------------------
+4. PAYMENT-SERVICE FILES (Event Consumers)
+--------------------------------------------------------------------------------
+File: messaging/PaymentRabbitMQListener.java
+- What it is: The background worker that processes payments asynchronously.
+- Block-wise Code:
+  - @RabbitListener(queues = "recharge.initiate.queue"): This annotation keeps the method listening 24/7. When a message drops in the queue, RabbitMQ triggers this method.
+  - The Processing block: Uses Thread.sleep(3000) to simulate a bank API taking 3 seconds. 
+  - The Success block: Saves the payment as SUCCESS in PostgreSQL, and then uses RabbitTemplate to push a PaymentSuccessEvent to the payment.success.queue.
+- Connected to: RabbitMQ (consumes and produces messages), PostgreSQL.
+
+--------------------------------------------------------------------------------
+5. NOTIFICATION-SERVICE FILES (Emails)
+--------------------------------------------------------------------------------
+File: service/EmailService.java
+- What it is: Sends real emails to users.
+- Block-wise Code:
+  - Uses JavaMailSender.send(SimpleMailMessage).
+  - Sets the To, Subject, and Body using data extracted from the RabbitMQ event payload (like the OTP string or "Recharge Successful" text).
+- Connected to: SMTP Server (like Gmail/Mailtrap).
+
+--------------------------------------------------------------------------------
+6. API-GATEWAY FILES (Routing)
+--------------------------------------------------------------------------------
+File: src/main/resources/application.yml
+- What it is: The routing rulebook. The gateway has barely any Java code, it relies entirely on this YAML file.
+- Block-wise Code:
+  - outes: - id: user-service-route, uri: lb://USER-SERVICE, predicates: Path=/api/auth/**.
+  - This block tells the gateway exactly how to route traffic. lb:// means it will connect to Eureka to find the actual IP address of the service named USER-SERVICE, and route any frontend request starting with /api/auth to it.
+- Connected to: React Frontend (receives all traffic), Eureka (looks up IPs), all other microservices (forwards traffic).
+
+--------------------------------------------------------------------------------
+7. DISCOVERY-SERVER FILES (Eureka)
+--------------------------------------------------------------------------------
+File: DiscoveryServerApplication.java
+- What it is: The main class that boots up the Eureka server.
+- Block-wise Code:
+  - @EnableEurekaServer: This single line of code transforms a blank Spring Boot app into a fully functioning Netflix Eureka Service Registry.
+- Connected to: Every single backend service (they all send "heartbeats" to Eureka every 30 seconds to say "I am still alive").

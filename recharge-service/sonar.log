@@ -1,0 +1,167 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.lpu:recharge-service:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: io.micrometer:micrometer-tracing-bridge-brave:jar -> duplicate declaration of version (?) @ line 115, column 15
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: io.zipkin.reporter2:zipkin-reporter-brave:jar -> duplicate declaration of version (?) @ line 119, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[WARNING] The artifact org.codehaus.mojo:sonar-maven-plugin:jar:4.0.0.4121 has been relocated to org.sonarsource.scanner.maven:sonar-maven-plugin:jar:4.0.0.4121: SonarQube plugin was moved to SonarSource organisation
+[INFO] 
+[INFO] ----------------------< com.lpu:recharge-service >----------------------
+[INFO] Building recharge-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:4.0.0.4121:sonar (default-cli) @ recharge-service ---
+[WARNING] 01:56:50.269 Using an unspecified version instead of an explicit plugin version may introduce breaking analysis changes at an unwanted time. It is highly recommended to use an explicit version, e.g. 'org.sonarsource.scanner.maven:sonar-maven-plugin:4.0.0.4121'.
+[INFO] 01:56:50.273 Java 21.0.7 Oracle Corporation (64-bit)
+[INFO] 01:56:50.273 Windows 11 10.0 (amd64)
+[INFO] 01:56:50.430 User cache: C:\Users\Asus\.sonar\cache
+[INFO] 01:56:50.547 Communicating with SonarQube Server 9.9.8.100196
+[INFO] 01:56:50.638 Default locale: "en_US", source code encoding: "UTF-8"
+[INFO] 01:56:51.099 Load global settings
+[INFO] 01:56:51.253 Load global settings (done) | time=156ms
+[INFO] 01:56:51.255 Server id: 303924D4-AZ3i02JD7kEtY1rwxarW
+[INFO] 01:56:51.262 User cache: C:\Users\Asus\.sonar\cache
+[INFO] 01:56:51.262 Load/download plugins
+[INFO] 01:56:51.262 Load plugins index
+[INFO] 01:56:51.394 Load plugins index (done) | time=132ms
+[INFO] 01:56:51.455 Load/download plugins (done) | time=193ms
+[INFO] 01:56:51.895 Process project properties
+[INFO] 01:56:51.908 Process project properties (done) | time=13ms
+[INFO] 01:56:51.910 Execute project builders
+[INFO] 01:56:51.910 Execute project builders (done) | time=0ms
+[INFO] 01:56:51.960 Project key: OmniCharge-recharge-service
+[INFO] 01:56:51.961 Base dir: C:\Users\Asus\OneDrive\Desktop\omnicharge-react\recharge-service
+[INFO] 01:56:51.961 Working dir: C:\Users\Asus\OneDrive\Desktop\omnicharge-react\recharge-service\target\sonar
+[INFO] 01:56:51.970 Load project settings for component key: 'OmniCharge-recharge-service'
+[INFO] 01:56:52.089 Load project settings for component key: 'OmniCharge-recharge-service' (done) | time=119ms
+[INFO] 01:56:52.297 Load quality profiles
+[INFO] 01:56:52.500 Load quality profiles (done) | time=203ms
+[INFO] 01:56:52.510 Load active rules
+[INFO] 01:56:56.528 Load active rules (done) | time=4018ms
+[INFO] 01:56:56.537 Load analysis cache
+[INFO] 01:56:56.717 Load analysis cache (684 bytes) | time=180ms
+[WARNING] 01:56:56.767 Property 'sonar.password' is deprecated. It will not be supported in the future. Please instead use the 'sonar.login' parameter with a token.
+[INFO] 01:56:56.781 Load project repositories
+[INFO] 01:56:56.960 Load project repositories (done) | time=179ms
+[INFO] 01:56:56.997 Indexing files...
+[INFO] 01:56:56.997 Project configuration:
+[INFO] 01:56:57.317 22 files indexed
+[INFO] 01:56:57.317 0 files ignored because of scm ignore settings
+[INFO] 01:56:57.320 Quality profile for java: Sonar way
+[INFO] 01:56:57.320 Quality profile for xml: Sonar way
+[INFO] 01:56:57.320 ------------- Run sensors on module OmniCharge-recharge-service
+[INFO] 01:56:57.436 Load metrics repository
+[INFO] 01:56:57.626 Load metrics repository (done) | time=190ms
+[INFO] 01:56:59.144 Sensor JavaSensor [java]
+[INFO] 01:56:59.153 Configured Java source version (sonar.java.source): 21
+[INFO] 01:56:59.157 JavaClasspath initialization
+[INFO] 01:56:59.176 JavaClasspath initialization (done) | time=19ms
+[INFO] 01:56:59.176 JavaTestClasspath initialization
+[INFO] 01:56:59.188 JavaTestClasspath initialization (done) | time=12ms
+[INFO] 01:56:59.204 Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] 01:56:59.208 Using ECJ batch to parse 20 Main java source files with batch size 210 KB.
+[INFO] 01:56:59.547 Starting batch processing.
+[INFO] 01:57:00.136 The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 01:57:03.324 100% analyzed
+[INFO] 01:57:03.326 Batch processing: Done.
+[INFO] 01:57:03.332 Did not optimize analysis for any files, performed a full analysis for all 20 files.
+[WARNING] 01:57:03.335 Unresolved imports/types have been detected during analysis. Enable DEBUG mode to see them.
+[WARNING] 01:57:03.337 Use of preview features have been detected during analysis. Enable DEBUG mode to see them.
+[INFO] 01:57:03.337 Using ECJ batch to parse 1 Test java source files with batch size 210 KB.
+[INFO] 01:57:03.357 Starting batch processing.
+[INFO] 01:57:03.873 100% analyzed
+[INFO] 01:57:03.873 Batch processing: Done.
+[INFO] 01:57:03.880 Did not optimize analysis for any files, performed a full analysis for all 1 files.
+[INFO] 01:57:03.880 No "Generated" source files to scan.
+[INFO] 01:57:03.880 Sensor JavaSensor [java] (done) | time=4736ms
+[INFO] 01:57:03.880 Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] 01:57:03.889 Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] 01:57:03.968 Sensor JaCoCo XML Report Importer [jacoco] (done) | time=88ms
+[INFO] 01:57:03.968 Sensor CSS Rules [javascript]
+[INFO] 01:57:03.969 No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+[INFO] 01:57:03.969 Sensor CSS Rules [javascript] (done) | time=1ms
+[INFO] 01:57:03.969 Sensor C# Project Type Information [csharp]
+[INFO] 01:57:03.972 Sensor C# Project Type Information [csharp] (done) | time=2ms
+[INFO] 01:57:03.972 Sensor C# Analysis Log [csharp]
+[INFO] 01:57:03.995 Sensor C# Analysis Log [csharp] (done) | time=23ms
+[INFO] 01:57:03.995 Sensor C# Properties [csharp]
+[INFO] 01:57:03.995 Sensor C# Properties [csharp] (done) | time=0ms
+[INFO] 01:57:03.995 Sensor SurefireSensor [java]
+[INFO] 01:57:03.998 parsing [C:\Users\Asus\OneDrive\Desktop\omnicharge-react\recharge-service\target\surefire-reports]
+[INFO] 01:57:04.081 Sensor SurefireSensor [java] (done) | time=86ms
+[INFO] 01:57:04.081 Sensor HTML [web]
+[INFO] 01:57:04.085 Sensor HTML [web] (done) | time=4ms
+[INFO] 01:57:04.085 Sensor XML Sensor [xml]
+[INFO] 01:57:04.089 1 source file to be analyzed
+[INFO] 01:57:04.316 1/1 source file has been analyzed
+[INFO] 01:57:04.316 Sensor XML Sensor [xml] (done) | time=231ms
+[INFO] 01:57:04.316 Sensor TextAndSecretsSensor [text]
+[INFO] 01:57:04.324 22 source files to be analyzed
+[INFO] 01:57:04.382 22/22 source files have been analyzed
+[INFO] 01:57:04.382 Sensor TextAndSecretsSensor [text] (done) | time=66ms
+[INFO] 01:57:04.382 Sensor VB.NET Project Type Information [vbnet]
+[INFO] 01:57:04.382 Sensor VB.NET Project Type Information [vbnet] (done) | time=0ms
+[INFO] 01:57:04.385 Sensor VB.NET Analysis Log [vbnet]
+[INFO] 01:57:04.408 Sensor VB.NET Analysis Log [vbnet] (done) | time=23ms
+[INFO] 01:57:04.408 Sensor VB.NET Properties [vbnet]
+[INFO] 01:57:04.408 Sensor VB.NET Properties [vbnet] (done) | time=0ms
+[INFO] 01:57:04.408 Sensor IaC Docker Sensor [iac]
+[INFO] 01:57:04.414 0 source files to be analyzed
+[INFO] 01:57:04.487 0/0 source files have been analyzed
+[INFO] 01:57:04.487 Sensor IaC Docker Sensor [iac] (done) | time=79ms
+[INFO] 01:57:04.496 ------------- Run sensors on project
+[INFO] 01:57:04.597 Sensor Analysis Warnings import [csharp]
+[INFO] 01:57:04.598 Sensor Analysis Warnings import [csharp] (done) | time=1ms
+[INFO] 01:57:04.598 Sensor Zero Coverage Sensor
+[INFO] 01:57:04.600 Sensor Zero Coverage Sensor (done) | time=2ms
+[INFO] 01:57:04.600 Sensor Java CPD Block Indexer
+[INFO] 01:57:04.673 Sensor Java CPD Block Indexer (done) | time=73ms
+[INFO] 01:57:04.681 SCM Publisher SCM provider for this project is: git
+[INFO] 01:57:04.684 SCM Publisher 22 source files to be analyzed
+[WARNING] 01:57:04.722 Could not find HEAD commit
+[INFO] 01:57:04.941 SCM Publisher 0/22 source files have been analyzed (done) | time=256ms
+[WARNING] 01:57:04.942 Missing blame information for the following files:
+[WARNING] 01:57:04.942   * src/main/java/com/lpu/recharge_service/dto/RechargeDtos.java
+[WARNING] 01:57:04.942   * src/main/java/com/lpu/recharge_service/config/CacheConfig.java
+[WARNING] 01:57:04.942   * src/test/java/com/lpu/recharge_service/RechargeServiceTest.java
+[WARNING] 01:57:04.942   * src/main/java/com/lpu/recharge_service/entity/Recharge.java
+[WARNING] 01:57:04.942   * src/main/java/com/lpu/recharge_service/messaging/NotificationEvent.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/client/OperatorClient.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/service/RechargeService.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/aspect/AuditAspect.java
+[WARNING] 01:57:04.943   * pom.xml
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/security/JwtAuthFilter.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/controller/RechargeController.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/client/NotificationClient.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/security/SecurityConfig.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/dto/PaginatedResponse.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/client/PaymentClient.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/scheduler/RechargeScheduler.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/config/SwaggerConfig.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/repository/RechargeRepository.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/security/JwtUtil.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/config/RabbitMQConfig.java
+[WARNING] 01:57:04.943   * src/main/java/com/lpu/recharge_service/RechargeServiceApplication.java
+[WARNING] 01:57:04.944   * src/main/java/com/lpu/recharge_service/exception/GlobalExceptionHandler.java
+[WARNING] 01:57:04.944 This may lead to missing/broken features in SonarQube
+[INFO] 01:57:04.950 CPD Executor 6 files had no CPD blocks
+[INFO] 01:57:04.950 CPD Executor Calculating CPD for 14 files
+[INFO] 01:57:04.967 CPD Executor CPD calculation finished (done) | time=16ms
+[INFO] 01:57:05.108 Analysis report generated in 125ms, dir size=257.1 kB
+[INFO] 01:57:05.262 Analysis report compressed in 150ms, zip size=78.7 kB
+[INFO] 01:57:05.521 Analysis report uploaded in 259ms
+[INFO] 01:57:05.524 ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=OmniCharge-recharge-service
+[INFO] 01:57:05.525 Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] 01:57:05.525 More about the report processing at http://localhost:9000/api/ce/task?id=AZ4YuM-fM1N38mLPzx2l
+[INFO] 01:57:05.605 Analysis total time: 14.065 s
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.163 s
+[INFO] Finished at: 2026-05-12T01:57:05+05:30
+[INFO] ------------------------------------------------------------------------

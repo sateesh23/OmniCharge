@@ -1,0 +1,5 @@
+# Test Profile Configuration
+# Loaded via @ActiveProfiles("test")
+logging:
+  level:
+    com.lpu: DEBUG

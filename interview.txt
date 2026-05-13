@@ -1,0 +1,376 @@
+OmniCharge Interview Notes
+==========================
+
+Admin Credentials
+-----------------
+Default/bootstrap admin used by the frontend and README:
+
+Email: admin@omnicharge.com
+Password: admin123
+
+Create it from the UI at /admin-setup, or call:
+POST http://localhost:8080/api/auth/register-first-admin
+
+Body:
+{
+  "fullName": "Admin",
+  "email": "admin@omnicharge.com",
+  "password": "admin123",
+  "mobileNumber": "9999999999"
+}
+
+
+1. User Architecture Diagram
+----------------------------
+
+Flow chart:
+
+Frontend User UI
+    |
+    v
+API Gateway :8080
+    |
+    v
+User Service :8081
+    |
+    +--> AuthController
+    |       |
+    |       +--> register / login / profile / password APIs
+    |       +--> email OTP APIs
+    |       +--> mobile OTP APIs
+    |
+    +--> Security Layer
+    |       |
+    |       +--> JwtAuthFilter
+    |       +--> JwtUtil
+    |       +--> UserDetailsServiceImpl
+    |
+    +--> UserService
+    |       |
+    |       +--> validates registration/login
+    |       +--> hashes passwords with BCrypt
+    |       +--> creates JWT tokens
+    |       +--> manages roles and profile
+    |
+    +--> OtpService
+    |       |
+    |       +--> generates SecureRandom OTP
+    |       +--> verifies mobile OTP
+    |
+    +--> EmailOtpService
+            |
+            +--> sends account/login OTP email
+
+User Service Storage:
+
+UserRepository ---------------> userdb.users
+OtpRecordRepository ----------> userdb.otp_records
+
+Security idea:
+
+User credentials live only in user-service.
+Other services do not store passwords. They trust JWT claims and roles.
+
+
+Mermaid version:
+
+```mermaid
+flowchart TD
+    UI[Frontend User UI] --> GW[API Gateway :8080]
+    GW --> US[User Service :8081]
+
+    US --> AC[AuthController]
+    AC --> UserSvc[UserService]
+    AC --> OtpSvc[OtpService]
+
+    US --> SEC[Security Layer]
+    SEC --> Filter[JwtAuthFilter]
+    SEC --> Jwt[JwtUtil]
+    SEC --> UDS[UserDetailsServiceImpl]
+
+    UserSvc --> BCrypt[BCrypt Password Encoder]
+    UserSvc --> UserRepo[UserRepository]
+    UserSvc --> EmailOtp[EmailOtpService]
+    OtpSvc --> OtpRepo[OtpRecordRepository]
+    OtpSvc --> EmailOtp
+
+    UserRepo --> UserDB[(userdb.users)]
+    OtpRepo --> OtpDB[(userdb.otp_records)]
+```
+
+
+2. Overall Project Architecture Diagram
+---------------------------------------
+
+Flow chart:
+
+React Frontend :5173
+    |
+    v
+API Gateway :8080
+    |
+    +--> User Service :8081
+    |       +--> PostgreSQL userdb
+    |
+    +--> Operator Service :8082
+    |       +--> PostgreSQL operatordb
+    |       +--> Redis cache
+    |
+    +--> Recharge Service :8083
+    |       +--> PostgreSQL rechargedb
+    |       +--> Redis cache
+    |       +--> RabbitMQ events
+    |
+    +--> Notification Service :8084
+    |       +--> PostgreSQL notificationdb
+    |       +--> RabbitMQ listener
+    |       +--> Email/SMS/Push notification logic
+    |
+    +--> Payment Service :8085
+            +--> PostgreSQL paymentdb
+            +--> RabbitMQ events
+
+Spring Cloud Infrastructure:
+
+Config Server :8888
+    |
+    +--> centralizes config for all services
+
+Discovery Server / Eureka :8761
+    |
+    +--> service registration and discovery
+
+Zipkin :9411
+    |
+    +--> distributed tracing
+
+
+Mermaid version:
+
+```mermaid
+flowchart LR
+    FE[React Frontend :5173] --> GW[API Gateway :8080]
+
+    GW --> USER[User Service :8081]
+    GW --> OP[Operator Service :8082]
+    GW --> RECH[Recharge Service :8083]
+    GW --> NOTIF[Notification Service :8084]
+    GW --> PAY[Payment Service :8085]
+
+    USER --> USERDB[(PostgreSQL userdb)]
+    OP --> OPDB[(PostgreSQL operatordb)]
+    RECH --> RECHDB[(PostgreSQL rechargedb)]
+    PAY --> PAYDB[(PostgreSQL paymentdb)]
+    NOTIF --> NOTIFDB[(PostgreSQL notificationdb)]
+
+    OP --> REDIS[(Redis)]
+    RECH --> REDIS
+
+    RECH --> MQ[(RabbitMQ)]
+    PAY --> MQ
+    MQ --> NOTIF
+
+    CONFIG[Config Server :8888] -. config .-> GW
+    CONFIG -. config .-> USER
+    CONFIG -. config .-> OP
+    CONFIG -. config .-> RECH
+    CONFIG -. config .-> PAY
+    CONFIG -. config .-> NOTIF
+
+    EUREKA[Discovery Server :8761] -. discovery .-> GW
+    EUREKA -. registry .-> USER
+    EUREKA -. registry .-> OP
+    EUREKA -. registry .-> RECH
+    EUREKA -. registry .-> PAY
+    EUREKA -. registry .-> NOTIF
+```
+
+
+3. Project Flow: Registration And Login
+---------------------------------------
+
+Flow chart:
+
+User opens frontend
+    |
+    v
+Register account
+    |
+    v
+Frontend calls API Gateway /api/auth/register
+    |
+    v
+User Service validates email, mobile, password
+    |
+    v
+Password is BCrypt hashed
+    |
+    v
+User is saved as disabled/unverified
+    |
+    v
+Email OTP is sent
+    |
+    v
+User submits OTP
+    |
+    v
+User Service verifies OTP
+    |
+    v
+Account becomes enabled
+    |
+    v
+JWT token is generated
+    |
+    v
+Frontend stores JWT and routes user to dashboard
+
+
+Mermaid version:
+
+```mermaid
+flowchart TD
+    A[Open frontend] --> B[Register account]
+    B --> C[POST /api/auth/register]
+    C --> D[Validate email mobile password]
+    D --> E[Hash password with BCrypt]
+    E --> F[Save user as unverified]
+    F --> G[Send email OTP]
+    G --> H[POST /api/auth/verify-otp]
+    H --> I{OTP valid and not expired?}
+    I -- No --> J[Return error]
+    I -- Yes --> K[Enable account]
+    K --> L[Generate JWT]
+    L --> M[Frontend dashboard]
+```
+
+
+4. Project Flow: Recharge And Payment
+-------------------------------------
+
+Flow chart:
+
+User selects operator and plan
+    |
+    v
+Recharge Service validates plan
+    |
+    v
+Recharge record created as PENDING
+    |
+    v
+Payment Service initiates payment
+    |
+    v
+Payment OTP is generated
+    |
+    v
+User verifies payment OTP
+    |
+    v
+Payment status becomes SUCCESS
+    |
+    v
+Recharge status becomes SUCCESS
+    |
+    v
+RabbitMQ publishes notification event
+    |
+    v
+Notification Service saves/sends notification
+    |
+    v
+User sees confirmation in notifications/history
+
+
+Mermaid version:
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant FE as React Frontend
+    participant GW as API Gateway
+    participant RS as Recharge Service
+    participant PS as Payment Service
+    participant MQ as RabbitMQ
+    participant NS as Notification Service
+
+    User->>FE: Select plan and recharge
+    FE->>GW: POST /api/recharges/initiate
+    GW->>RS: Forward request
+    RS->>RS: Validate plan and create PENDING recharge
+    RS-->>FE: Recharge response
+
+    FE->>GW: POST /api/payments/initiate
+    GW->>PS: Forward request
+    PS->>PS: Create payment and OTP
+    PS-->>FE: Payment OTP response
+
+    User->>FE: Submit OTP
+    FE->>GW: POST /api/payments/verify
+    GW->>PS: Verify payment
+    PS->>RS: Update recharge status
+    PS->>MQ: Publish notification event
+    MQ->>NS: Consume event
+    NS->>NS: Save and send notification
+    NS-->>FE: Notification available
+```
+
+
+5. Project Flow: Admin
+----------------------
+
+Flow chart:
+
+Admin logs in
+    |
+    v
+User Service validates admin credentials
+    |
+    v
+JWT contains ROLE_ADMIN
+    |
+    v
+Frontend opens admin dashboard
+    |
+    +--> Manage users
+    +--> Manage operators
+    +--> Manage recharge plans
+    +--> View recharges
+    +--> View payments
+    +--> View notifications
+
+
+Mermaid version:
+
+```mermaid
+flowchart TD
+    A[Admin login] --> B[POST /api/auth/login]
+    B --> C[User Service validates credentials]
+    C --> D[JWT with ROLE_ADMIN]
+    D --> E[Admin Dashboard]
+    E --> F[Users Management]
+    E --> G[Operators Management]
+    E --> H[Plans Management]
+    E --> I[Recharge Monitoring]
+    E --> J[Payment Monitoring]
+    E --> K[Notification Monitoring]
+```
+
+
+Interview Summary
+-----------------
+
+OmniCharge is a Spring Boot microservices project with a React frontend.
+The API Gateway is the single entry point for frontend calls.
+Config Server centralizes service configuration.
+Discovery Server lets services register and find each other.
+User Service owns identity, roles, JWT, profile, password, and OTP.
+Operator Service owns operators and plans.
+Recharge Service owns recharge lifecycle.
+Payment Service owns payment lifecycle and OTP verification.
+Notification Service listens to RabbitMQ events and sends/saves notifications.
+RabbitMQ decouples payment/recharge events from notification delivery.
+Redis improves read performance for frequently accessed operator/plan/recharge data.
+PostgreSQL stores each service's data in a separate database.

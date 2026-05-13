@@ -1,0 +1,75 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.lpu:recharge-service:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: io.micrometer:micrometer-tracing-bridge-brave:jar -> duplicate declaration of version (?) @ line 114, column 15
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: io.zipkin.reporter2:zipkin-reporter-brave:jar -> duplicate declaration of version (?) @ line 118, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ----------------------< com.lpu:recharge-service >----------------------
+[INFO] Building recharge-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ recharge-service ---
+[INFO] Deleting C:\Users\eswar\Documents\omnicharge\recharge-service\target
+[INFO] 
+[INFO] --- jacoco:0.8.11:prepare-agent (prepare-agent) @ recharge-service ---
+[INFO] argLine set to -javaagent:C:\\Users\\eswar\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.11\\org.jacoco.agent-0.8.11-runtime.jar=destfile=C:\\Users\\eswar\\Documents\\omnicharge\\recharge-service\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ recharge-service ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ recharge-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 19 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ recharge-service ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ recharge-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ recharge-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.lpu.recharge_service.RechargeServiceTest
+16:40:18.367 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiated for mobile: 9876543210 plan: 99
+16:40:18.415 [main] INFO com.lpu.recharge_service.service.RechargeService -- Cache MISS - fetching recharge history from DB for user: 99
+16:40:18.427 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiated for mobile: 8888888888 plan: 1
+16:40:18.427 [main] INFO com.lpu.recharge_service.service.RechargeService -- Plan validated: Unlimited 84 Rs.299.0 for 84 days
+16:40:18.428 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge saved as PENDING. ID: 1 - User must complete payment separately
+16:40:18.447 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiation notification sent via RabbitMQ
+16:40:18.471 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge deleted. ID: 1
+16:40:18.485 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiated for mobile: 9876543210 plan: 1
+16:40:18.486 [main] INFO com.lpu.recharge_service.service.RechargeService -- Plan validated: Unlimited 84 Rs.299.0 for 84 days
+16:40:18.486 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge saved as PENDING. ID: 1 - User must complete payment separately
+16:40:18.487 [main] WARN com.lpu.recharge_service.service.RechargeService -- Failed to send recharge notification: RabbitMQ connection refused
+16:40:18.505 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge 1 status updated to SUCCESS
+16:40:18.510 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge cancelled. ID: 1
+16:40:18.530 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiated for mobile: 9876543210 plan: 1
+16:40:18.530 [main] INFO com.lpu.recharge_service.service.RechargeService -- Plan validated: Unlimited 84 Rs.299.0 for 84 days
+16:40:18.530 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge saved as PENDING. ID: 1 - User must complete payment separately
+16:40:18.531 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiation notification sent via RabbitMQ
+16:40:18.548 [main] INFO com.lpu.recharge_service.service.RechargeService -- Cache MISS - fetching recharge history from DB for user: 1
+16:40:18.556 [main] INFO com.lpu.recharge_service.service.RechargeService -- Recharge initiated for mobile: 9876543210 plan: 50
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.464 s -- in com.lpu.recharge_service.RechargeServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.331 s
+[INFO] Finished at: 2026-03-29T16:40:18+05:30
+[INFO] ------------------------------------------------------------------------

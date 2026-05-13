@@ -1,0 +1,151 @@
+export const CATEGORIES = ["All", "Unlimited", "Data Only", "Talktime", "International"];
+
+export const OPERATORS = [
+  { id: 1, name: "Jio", code: "JIO" },
+  { id: 2, name: "Airtel", code: "AIRTEL" },
+  { id: 3, name: "Vi", code: "VI" },
+  { id: 4, name: "BSNL", code: "BSNL" }
+];
+
+export const PLANS = [
+  {
+    id: 1,
+    operatorId: 1,
+    operatorCode: "JIO",
+    operatorName: "Jio",
+    planName: "Jio 1.5GB/day",
+    name: "Jio 1.5GB/day",
+    price: 239,
+    validity: "28 days",
+    validityDays: 28,
+    data: "1.5GB/day",
+    category: "Unlimited",
+    description: "Unlimited calls + 100 SMS/day"
+  },
+  {
+    id: 2,
+    operatorId: 1,
+    operatorCode: "JIO",
+    operatorName: "Jio",
+    planName: "Jio 2GB/day",
+    name: "Jio 2GB/day",
+    price: 299,
+    validity: "28 days",
+    validityDays: 28,
+    data: "2GB/day",
+    category: "Unlimited",
+    description: "Unlimited calls + Disney+ Hotstar"
+  },
+  {
+    id: 6,
+    operatorId: 1,
+    operatorCode: "JIO",
+    operatorName: "Jio",
+    planName: "Jio Data Booster",
+    name: "Jio Data Booster",
+    price: 61,
+    validity: "Existing",
+    validityDays: 0,
+    data: "6GB",
+    category: "Data Only",
+    description: "High speed data booster"
+  },
+  {
+    id: 3,
+    operatorId: 2,
+    operatorCode: "AIRTEL",
+    operatorName: "Airtel",
+    planName: "Airtel 1GB/day",
+    name: "Airtel 1GB/day",
+    price: 265,
+    validity: "28 days",
+    validityDays: 28,
+    data: "1GB/day",
+    category: "Unlimited",
+    description: "Unlimited calls + Apollo 24/7 Circle"
+  },
+  {
+    id: 7,
+    operatorId: 2,
+    operatorCode: "AIRTEL",
+    operatorName: "Airtel",
+    planName: "Airtel Truly Unlimited",
+    name: "Airtel Truly Unlimited",
+    price: 479,
+    validity: "56 days",
+    validityDays: 56,
+    data: "1.5GB/day",
+    category: "Unlimited",
+    description: "Unlimited calls + Wynk Music"
+  },
+  {
+    id: 8,
+    operatorId: 2,
+    operatorCode: "AIRTEL",
+    operatorName: "Airtel",
+    planName: "Airtel Talktime Pack",
+    name: "Airtel Talktime Pack",
+    price: 100,
+    validity: "Unlimited",
+    validityDays: 999,
+    data: "N/A",
+    category: "Talktime",
+    description: "Rs. 81.75 Talktime value"
+  },
+  {
+    id: 4,
+    operatorId: 3,
+    operatorCode: "VI",
+    operatorName: "Vi",
+    planName: "Vi 1GB/day",
+    name: "Vi 1GB/day",
+    price: 239,
+    validity: "24 days",
+    validityDays: 24,
+    data: "1GB/day",
+    category: "Unlimited",
+    description: "Weekend data rollover"
+  },
+  {
+    id: 9,
+    operatorId: 3,
+    operatorCode: "VI",
+    operatorName: "Vi",
+    planName: "Vi Hero Unlimited",
+    name: "Vi Hero Unlimited",
+    price: 409,
+    validity: "28 days",
+    validityDays: 28,
+    data: "3.5GB/day",
+    category: "Unlimited",
+    description: "Binge all night (12AM - 6AM)"
+  },
+  {
+    id: 5,
+    operatorId: 4,
+    operatorCode: "BSNL",
+    operatorName: "BSNL",
+    planName: "BSNL 2GB/day",
+    name: "BSNL 2GB/day",
+    price: 187,
+    validity: "28 days",
+    validityDays: 28,
+    data: "2GB/day",
+    category: "Unlimited",
+    description: "Unlimited calls + BSNL Tunes"
+  },
+  {
+    id: 10,
+    operatorId: 4,
+    operatorCode: "BSNL",
+    operatorName: "BSNL",
+    planName: "BSNL Long Term",
+    name: "BSNL Long Term",
+    price: 1999,
+    validity: "365 days",
+    validityDays: 365,
+    data: "600GB",
+    category: "Data Only",
+    description: "Best for data users"
+  }
+];
